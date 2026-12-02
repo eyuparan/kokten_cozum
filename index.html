@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kökten Çözüm | Ezber Değil, Kavrayış</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans, Playfair Display, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#070E1B',
+                            900: '#0B192C',
+                            800: '#132743',
+                            700: '#1E3A5F',
+                        },
+                        cream: {
+                            50: '#FDFBF7',
+                            100: '#F7F3EA',
+                            200: '#EBE3D5',
+                        },
+                        amber: {
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Kağıt dokusu ve ince geometrik ızgara arka planları */
+        .bg-grid-pattern {
+            background-image: linear-gradient(to right, rgba(30, 58, 95, 0.06) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(30, 58, 95, 0.06) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        .bg-navy-grid {
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        /* Özel scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F7F3EA;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E3A5F;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D97706;
+        }
+        /* Animasyonlar */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+        .animate-float {
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-cream-50 text-navy-900 font-sans antialiased selection:bg-amber-400 selection:text-navy-950 overflow-x-hidden">
+
+    <!-- Üst Gezinme Çubuğu (Navbar) -->
+    <header class="sticky top-0 z-40 bg-navy-900/95 backdrop-blur-md border-b border-navy-800 text-white transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Marka Logosu -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-navy-950 font-serif font-bold text-2xl shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
+                        &radic;<span class="text-lg">x</span>
+                    </div>
+                    <div>
+                        <span class="font-bold text-xl tracking-tight text-white block leading-none">Kökten Çözüm</span>
+                        <span class="text-xs text-amber-400 font-medium tracking-wider uppercase">Ezber Değil, Kavrayış</span>
+                    </div>
+                </a>
+
+                <!-- Masaüstü Menü -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                    <a href="#felsefe" class="hover:text-amber-400 transition-colors">Felsefemiz</a>
+                    <a href="#parcala-coz" class="hover:text-amber-400 transition-colors">Parçala ve Çöz</a>
+                    <a href="#bilim-insanlari" class="hover:text-amber-400 transition-colors">Ustaların Yolu</a>
+                    <a href="#gauss-atolyesi" class="hover:text-amber-400 transition-colors">Gauss Atölyesi</a>
+                    <a href="#metodoloji" class="hover:text-amber-400 transition-colors">4 Adım Rehberi</a>
+                    <a href="#kitapciklar" class="text-amber-400 hover:text-amber-300 font-semibold transition-colors flex items-center gap-1.5"><i class="fa-solid fa-file-pdf"></i> Kitapçıklar</a>
+                </nav>
+
+                <!-- Sağ Eylem Butonu & İsim Önerileri Butonu -->
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleBrandModal()" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-amber-400 text-xs font-semibold border border-navy-700 transition-all cursor-pointer" title="Proje için alternatif isim önerilerini gör">
+                        <i class="fa-solid fa-lightbulb"></i>
+                        <span>Marka Fikirleri</span>
+                    </button>
+                    <a href="#gauss-atolyesi" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-bold text-sm transition-all shadow-md shadow-amber-500/20">
+                        Keşfetmeye Başla
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO BÖLÜMÜ (Ana Mesaj ve Felsefe) -->
+    <section class="relative bg-navy-900 bg-navy-grid text-white pt-16 pb-24 lg:pt-24 lg:pb-32 overflow-hidden">
+        <!-- Arka Plan Dekoratif Geometrik Halkalar -->
+        <div class="absolute top-10 right-10 w-72 h-72 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-20 -left-20 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Sol Metin Alanı -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-navy-800/90 border border-amber-500/30 text-amber-400 text-xs sm:text-sm font-semibold">
+                        <i class="fa-solid fa-compass"></i>
+                        <span>Matematik Bir Yetenek Sınavı Değil, Bir Düşünme Sanatıdır</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15]">
+                        Formülleri Ezberleme, <br>
+                        <span class="font-serif italic text-amber-400 font-normal">Mantığını İnşa Et.</span>
+                    </h1>
+
+                    <p class="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl">
+                        Matematik; doğuştan gelen gizemli bir "sayısal zekâ" işi ya da kalın formül kitaplarını ezberlemek değildir. Matematik; karmaşık bir sorunu <strong class="text-white font-semibold">derinden kavramak</strong>, onu <strong class="text-amber-400 font-semibold">küçük parçalara ayırmak</strong> ve adım adım uygulayarak çözmektir.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#parcala-coz" class="px-6 py-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-bold text-base transition-all shadow-lg shadow-amber-500/25 flex items-center gap-2.5">
+                            <span>Problem Parçalama Simülatörü</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#bilim-insanlari" class="px-6 py-4 rounded-2xl bg-navy-800 hover:bg-navy-700 text-white font-semibold text-base border border-navy-700 transition-all flex items-center gap-2.5">
+                            <i class="fa-solid fa-book-open text-amber-400"></i>
+                            <span>Bilim İnsanları Nasıl Öğrendi?</span>
+                        </a>
+                    </div>
+
+                    <!-- Alt İstatistik / İlke Şeridi -->
+                    <div class="grid grid-cols-3 gap-4 pt-8 border-t border-navy-800/80 max-w-xl">
+                        <div>
+                            <div class="text-2xl font-mono font-bold text-amber-400">%0</div>
+                            <div class="text-xs text-slate-400 mt-0.5">Körü Körüne Ezber</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-mono font-bold text-white">1 &rarr; N</div>
+                            <div class="text-xs text-slate-400 mt-0.5">Bölüm Bölüm İlerleme</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-mono font-bold text-amber-400">&infin;</div>
+                            <div class="text-xs text-slate-400 mt-0.5">Sorgulama ve Kavrayış</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sağ Görsel Kart: Bir Problemin Parçalanışının Soyut Gösterimi -->
+                <div class="lg:col-span-5">
+                    <div class="bg-navy-800/80 backdrop-blur-md border border-navy-700 rounded-3xl p-6 sm:p-8 shadow-2xl animate-float">
+                        <div class="flex items-center justify-between border-b border-navy-700 pb-4 mb-6">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                            </div>
+                            <span class="font-mono text-xs text-slate-400">algoritma_zihni.math</span>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="p-4 rounded-2xl bg-navy-900/90 border border-rose-500/30">
+                                <div class="flex items-center justify-between text-xs text-rose-400 font-semibold mb-1">
+                                    <span>KORKUTUCU BÜTÜN PROBLEM</span>
+                                    <i class="fa-solid fa-lock"></i>
+                                </div>
+                                <p class="font-mono text-sm text-slate-300">"Bunu çözmek için hangi formülü ezberlemeliydim?"</p>
+                            </div>
+
+                            <div class="flex justify-center text-amber-400">
+                                <i class="fa-solid fa-angles-down text-xl"></i>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="p-3.5 rounded-xl bg-navy-900/90 border border-amber-500/30">
+                                    <span class="text-[11px] font-mono text-amber-400 block">PARÇA 01</span>
+                                    <span class="text-sm font-semibold text-white">Ne Verilmiş?</span>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-navy-900/90 border border-amber-500/30">
+                                    <span class="text-[11px] font-mono text-amber-400 block">PARÇA 02</span>
+                                    <span class="text-sm font-semibold text-white">Ne İsteniyor?</span>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-navy-900/90 border border-amber-500/30">
+                                    <span class="text-[11px] font-mono text-amber-400 block">PARÇA 03</span>
+                                    <span class="text-sm font-semibold text-white">Küçük Örnek Dene</span>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-emerald-950/60 border border-emerald-500/40">
+                                    <span class="text-[11px] font-mono text-emerald-400 block">SONUÇ</span>
+                                    <span class="text-sm font-semibold text-emerald-300">Mantıkla Çözüldü!</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REKLAM ALANI #1 (ÜST BANNER - TIKLAMA / GÖSTERİM GELİRİ) -->
+    <div class="bg-cream-100 border-b border-cream-200 py-4">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div id="ad-slot-top" data-ad-slot="top-leaderboard" class="w-full min-h-[96px] rounded-2xl border-2 border-dashed border-navy-700/30 bg-white/80 flex flex-col sm:flex-row items-center justify-between px-6 py-3 gap-3 text-center sm:text-left">
+                <div class="flex items-center gap-3">
+                    <span class="px-2.5 py-1 rounded-md bg-navy-900 text-amber-400 font-mono text-[11px] font-bold uppercase tracking-wider">REKLAM ALANI #1</span>
+                    <div>
+                        <p class="text-xs sm:text-sm font-bold text-navy-900">Google AdSense / Reklam Ağı Banner Alanı</p>
+                        <p class="text-[11px] text-slate-500">Reklam ağından aldığın &lt;script&gt; ve &lt;ins&gt; reklam kodunu buraya yapıştırabilirsin.</p>
+                    </div>
+                </div>
+                <span class="text-[11px] font-mono text-slate-400 bg-cream-100 px-3 py-1 rounded-lg border border-cream-200 shrink-0">data-ad-slot="top-leaderboard"</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- BÖLÜM 1: EZBER VS KAVRAYIŞ KARŞILAŞTIRMASI -->
+    <section id="felsefe" class="py-20 bg-cream-50 bg-grid-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-amber-600 font-bold tracking-wider uppercase text-xs">Zihniyet Değişimi</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2">
+                    Neden Matematiği Zor Sanıyoruz?
+                </h2>
+                <p class="text-slate-600 mt-4 text-base sm:text-lg">
+                    Çünkü bize matematiğin bir "inşa süreci" olduğu değil, kurallar listesi olduğu söylendi. İki yaklaşım arasındaki farka bakalım:
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Ezberci Yaklaşım Kartı -->
+                <div class="bg-white rounded-3xl p-8 border border-rose-200/80 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-rose-50 rounded-bl-full -z-0"></div>
+                    <div class="relative z-10">
+                        <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl mb-6">
+                            <i class="fa-solid fa-xmark"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-navy-900 mb-2">Eski Alışkanlık: Ezberci Yaklaşım</h3>
+                        <p class="text-sm text-slate-500 mb-6">Soru tipi değiştiği anda tıkanmaya mahkûm yöntem.</p>
+
+                        <ul class="space-y-4 text-slate-700">
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-minus text-rose-500 mt-1"></i>
+                                <span><strong>"Neden?" diye sormaz:</strong> Formülü olduğu gibi kabul eder, arka planındaki hikayeyi merak etmez.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-minus text-rose-500 mt-1"></i>
+                                <span><strong>Bütüne bakıp panikler:</strong> Uzun bir problem gördüğünde "Ben bunu yapamam, yeteneğim yok" der.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-minus text-rose-500 mt-1"></i>
+                                <span><strong>Hata yapmaktan korkar:</strong> Yanlış sonucu başarısızlık sanır ve kalemi bırakır.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-minus text-rose-500 mt-1"></i>
+                                <span><strong>Kırılgan bilgi:</strong> Sınavdan iki hafta sonra tüm kurallar unutulur.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Kavrayış Odaklı Yaklaşım Kartı -->
+                <div class="bg-navy-900 text-white rounded-3xl p-8 border border-navy-800 shadow-xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-28 h-28 bg-amber-500/10 rounded-bl-full -z-0"></div>
+                    <div class="relative z-10">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-500 text-navy-950 flex items-center justify-center text-xl mb-6 font-bold">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-2">Kökten Çözüm: Kavrayış ve Parçalama</h3>
+                        <p class="text-sm text-amber-400 mb-6">Gerçek matematikçilerin ve problem çözücülerin yolu.</p>
+
+                        <ul class="space-y-4 text-slate-200">
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-amber-400 mt-1"></i>
+                                <span><strong>Mantığını keşfeder:</strong> "Bu formül nereden çıktı?" sorusunun peşine düşer; unutsa bile kendisi yeniden türetebilir.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-amber-400 mt-1"></i>
+                                <span><strong>Bölüm bölüm ilerler:</strong> Devasa bir problemi 3-4 küçük ve kolay alt soruya böler.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-amber-400 mt-1"></i>
+                                <span><strong>Hatayı ipucu olarak görür:</strong> Her yanlış deneme, doğru yola biraz daha yaklaşmaktır.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-amber-400 mt-1"></i>
+                                <span><strong>Kalıcı ustalık:</strong> Bisiklet sürmek gibidir; bir kez kavrandığında ömür boyu sizinle kalır.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BÖLÜM 2: İNTERAKTİF PROBLEM PARÇALAMA SİMÜLATÖRÜ -->
+    <section id="parcala-coz" class="py-20 bg-cream-100 border-y border-cream-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="inline-block px-3 py-1 rounded-full bg-amber-500/15 text-amber-700 font-bold text-xs uppercase tracking-wider mb-3">
+                    Etkileşimli Deneyim
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900">
+                    "Parçala ve Çöz" Simülatörü
+                </h2>
+                <p class="text-slate-600 mt-3 text-base sm:text-lg">
+                    Karmaşık görünen bir problemi tek seferde yutmaya çalışmak yerine, bölüm bölüm parçalayarak nasıl kolayca çözdüğümüzü adım adım deneyimleyin.
+                </p>
+            </div>
+
+            <!-- Problem Seçici Sekmeler -->
+            <div class="flex flex-wrap justify-center gap-3 mb-8" id="problem-tabs">
+                <button onclick="selectProblem(0)" id="tab-0" class="px-5 py-2.5 rounded-xl font-bold text-sm transition-all bg-navy-900 text-white shadow-md cursor-pointer">
+                    Örnek 1: Tokalaşma Problemi
+                </button>
+                <button onclick="selectProblem(1)" id="tab-1" class="px-5 py-2.5 rounded-xl font-bold text-sm transition-all bg-white text-navy-900 hover:bg-cream-200 border border-cream-200 cursor-pointer">
+                    Örnek 2: Nilüfer Yaprağı Mantığı
+                </button>
+                <button onclick="selectProblem(2)" id="tab-2" class="px-5 py-2.5 rounded-xl font-bold text-sm transition-all bg-white text-navy-900 hover:bg-cream-200 border border-cream-200 cursor-pointer">
+                    Örnek 3: Satranç Tahtası Kareleri
+                </button>
+            </div>
+
+            <!-- Simülatör Ana Kartı -->
+            <div class="bg-white rounded-3xl shadow-xl border border-cream-200 overflow-hidden">
+                <!-- Soru Başlığı -->
+                <div class="bg-navy-900 text-white p-6 sm:p-8">
+                    <div class="flex items-center justify-between gap-4 mb-3">
+                        <span class="text-xs font-mono uppercase tracking-widest text-amber-400">HEDEF PROBLEM</span>
+                        <span id="step-counter" class="text-xs font-mono bg-navy-800 px-3 py-1 rounded-full text-slate-300">Adım 1 / 4</span>
+                    </div>
+                    <h3 id="problem-title" class="text-xl sm:text-2xl font-bold leading-snug">
+                        Bir toplantıda 20 kişi var. Herkes birbiriyle tam olarak bir kez tokalaşırsa, toplam kaç tokalaşma gerçekleşir?
+                    </h3>
+                </div>
+
+                <!-- İlerleme Çubuğu -->
+                <div class="w-full bg-cream-200 h-2">
+                    <div id="simulator-progress" class="bg-amber-500 h-2 transition-all duration-500" style="width: 25%"></div>
+                </div>
+
+                <!-- Adımlar Konteyneri -->
+                <div class="p-6 sm:p-8 space-y-4" id="steps-container">
+                    <!-- JS ile dinamik dolacak -->
+                </div>
+
+                <!-- Alt Kontrol Butonları -->
+                <div class="bg-cream-50 px-6 py-4 sm:px-8 border-t border-cream-200 flex flex-wrap items-center justify-between gap-4">
+                    <button onclick="resetSimulator()" class="text-sm font-semibold text-slate-500 hover:text-navy-900 flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span>Baştan Başla</span>
+                    </button>
+
+                    <button id="next-step-btn" onclick="revealNextStep()" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-bold text-sm transition-all shadow-md flex items-center gap-2 cursor-pointer">
+                        <span>Sonraki Parçayı Aç</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BÖLÜM 3: BİLİM İNSANLARI VE FORMÜLLERİN HİKAYESİ -->
+    <section id="bilim-insanlari" class="py-20 bg-cream-50 bg-grid-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-amber-600 font-bold tracking-wider uppercase text-xs">Tarihten İlham</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2">
+                    Ustalar Matematiği Nasıl Öğrendi?
+                </h2>
+                <p class="text-slate-600 mt-4 text-base sm:text-lg">
+                    Tarihin en büyük matematikçileri bile formülleri gökten inmiş gibi ezberlemedi. Onlar sorguladı, şekil çizdi ve problemleri parçaladı. Hikayelerini okumak için kartlara tıklayın.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Kart 1: Carl Friedrich Gauss -->
+                <div onclick="openScientistModal('gauss')" class="group bg-white rounded-3xl p-6 border border-cream-200 hover:border-amber-500 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-navy-900 text-amber-400 font-mono text-xs font-bold">1777 - 1855</span>
+                            <div class="w-10 h-10 rounded-full bg-cream-100 group-hover:bg-amber-500 group-hover:text-navy-950 text-navy-900 flex items-center justify-center transition-colors">
+                                <i class="fa-solid fa-plus-minus"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy-900 group-hover:text-amber-600 transition-colors">Carl Friedrich Gauss</h3>
+                        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mt-1">Simetri ve Örüntü Ustası</p>
+                        <p class="text-sm text-slate-600 mt-4 leading-relaxed">
+                            Henüz 9 yaşındayken öğretmenin verdiği "1'den 100'e kadar sayıları toplayın" cezasını, sayıları uçlarından eşleştirerek saniyeler içinde çözdü.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-cream-100 flex items-center justify-between text-xs font-bold text-navy-900">
+                        <span class="font-mono bg-cream-100 px-2.5 py-1 rounded-lg">n &middot; (n + 1) / 2</span>
+                        <span class="text-amber-600 group-hover:translate-x-1 transition-transform">Hikayeyi Oku &rarr;</span>
+                    </div>
+                </div>
+
+                <!-- Kart 2: Cahit Arf -->
+                <div onclick="openScientistModal('arf')" class="group bg-white rounded-3xl p-6 border border-cream-200 hover:border-amber-500 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-navy-900 text-amber-400 font-mono text-xs font-bold">1910 - 1997</span>
+                            <div class="w-10 h-10 rounded-full bg-cream-100 group-hover:bg-amber-500 group-hover:text-navy-950 text-navy-900 flex items-center justify-center transition-colors">
+                                <i class="fa-solid fa-infinity"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy-900 group-hover:text-amber-600 transition-colors">Ord. Prof. Dr. Cahit Arf</h3>
+                        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mt-1">"Anlamak ve Hissetmek"</p>
+                        <p class="text-sm text-slate-600 mt-4 leading-relaxed">
+                            "Matematik esas olarak sabır olayıdır. Belleyerek değil keşfederek anlamak gerekir" diyerek ezberci eğitime hayatı boyunca karşı durdu.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-cream-100 flex items-center justify-between text-xs font-bold text-navy-900">
+                        <span class="font-mono bg-cream-100 px-2.5 py-1 rounded-lg">Arf Değişmezi</span>
+                        <span class="text-amber-600 group-hover:translate-x-1 transition-transform">Hikayeyi Oku &rarr;</span>
+                    </div>
+                </div>
+
+                <!-- Kart 3: Harezmi -->
+                <div onclick="openScientistModal('harezmi')" class="group bg-white rounded-3xl p-6 border border-cream-200 hover:border-amber-500 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-navy-900 text-amber-400 font-mono text-xs font-bold">780 - 850</span>
+                            <div class="w-10 h-10 rounded-full bg-cream-100 group-hover:bg-amber-500 group-hover:text-navy-950 text-navy-900 flex items-center justify-center transition-colors">
+                                <i class="fa-solid fa-scale-balanced"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy-900 group-hover:text-amber-600 transition-colors">El-Harezmi</h3>
+                        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mt-1">Cebir ve Algoritmanın Babası</p>
+                        <p class="text-sm text-slate-600 mt-4 leading-relaxed">
+                            Denklemleri bir terazi gibi dengede tutarak adım adım sadeleştirme ("El-Cebr") yöntemini geliştirdi; bugünkü "Algoritma" kavramına adını verdi.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-cream-100 flex items-center justify-between text-xs font-bold text-navy-900">
+                        <span class="font-mono bg-cream-100 px-2.5 py-1 rounded-lg">ax&sup2; + bx = c</span>
+                        <span class="text-amber-600 group-hover:translate-x-1 transition-transform">Hikayeyi Oku &rarr;</span>
+                    </div>
+                </div>
+
+                <!-- Kart 4: Maryam Mirzakhani -->
+                <div onclick="openScientistModal('mirzakhani')" class="group bg-white rounded-3xl p-6 border border-cream-200 hover:border-amber-500 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-navy-900 text-amber-400 font-mono text-xs font-bold">1977 - 2017</span>
+                            <div class="w-10 h-10 rounded-full bg-cream-100 group-hover:bg-amber-500 group-hover:text-navy-950 text-navy-900 flex items-center justify-center transition-colors">
+                                <i class="fa-solid fa-shapes"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy-900 group-hover:text-amber-600 transition-colors">Maryam Mirzakhani</h3>
+                        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mt-1">Sabır ve Görselleştirme</p>
+                        <p class="text-sm text-slate-600 mt-4 leading-relaxed">
+                            Fields Madalyası kazanan ilk kadın matematikçi. Devasa kâğıtlara şekiller çizerek soyut geometrik yüzeyleri parçalara ayırıp görselleştirdi.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-cream-100 flex items-center justify-between text-xs font-bold text-navy-900">
+                        <span class="font-mono bg-cream-100 px-2.5 py-1 rounded-lg">Riemann Yüzeyleri</span>
+                        <span class="text-amber-600 group-hover:translate-x-1 transition-transform">Hikayeyi Oku &rarr;</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BÖLÜM 4: ETKİLEŞİMLİ FORMÜL KEŞİF ALANI (GAUSS ATÖLYESİ) -->
+    <section id="gauss-atolyesi" class="py-20 bg-navy-900 bg-navy-grid text-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Sol Açıklama ve Kontrol -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xs uppercase tracking-wider">
+                        Bizzat Keşfet
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight">
+                        Gauss'un Zihnini <span class="text-amber-400 font-serif italic font-normal">Canlı</span> Deneyimle
+                    </h2>
+                    <p class="text-slate-300 text-base leading-relaxed">
+                        <code class="font-mono text-amber-400 bg-navy-800 px-2 py-0.5 rounded">n &times; (n + 1) / 2</code> formülünü ezberlemeyin! Aşağıdan bir sayı seçin ve 1'den o sayıya kadar olan sayıların baştan ve sondan nasıl eşleşip hep aynı toplamı verdiğini gözlerinizle görün.
+                    </p>
+
+                    <!-- Sayı Seçici Kontrol -->
+                    <div class="bg-navy-800/90 border border-navy-700 p-6 rounded-2xl space-y-4">
+                        <div class="flex items-center justify-between">
+                            <label for="gauss-slider" class="text-sm font-semibold text-slate-200">Kaça kadar toplayalım? (n)</label>
+                            <span id="gauss-n-display" class="font-mono text-2xl font-bold text-amber-400">10</span>
+                        </div>
+                        <input type="range" id="gauss-slider" min="4" max="20" step="2" value="10" oninput="updateGaussVisual(this.value)" class="w-full accent-amber-500 cursor-pointer h-2 bg-navy-950 rounded-lg">
+                        <div class="flex justify-between text-xs font-mono text-slate-400">
+                            <span>n = 4</span>
+                            <span>n = 10</span>
+                            <span>n = 20</span>
+                        </div>
+                    </div>
+
+                    <!-- Hesaplama Özeti -->
+                    <div class="bg-navy-950/70 border border-amber-500/30 p-5 rounded-2xl space-y-2 font-mono text-sm">
+                        <div class="flex justify-between text-slate-300">
+                            <span>Her bir çiftin toplamı:</span>
+                            <span id="gauss-pair-sum" class="text-white font-bold">1 + 10 = 11</span>
+                        </div>
+                        <div class="flex justify-between text-slate-300">
+                            <span>Oluşan çift sayısı (n / 2):</span>
+                            <span id="gauss-pair-count" class="text-white font-bold">5 çift</span>
+                        </div>
+                        <div class="border-t border-navy-800 pt-2 flex justify-between text-base">
+                            <span class="text-amber-400 font-bold">Mantıksal Sonuç:</span>
+                            <span id="gauss-total-result" class="text-amber-400 font-bold">5 &times; 11 = 55</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sağ Görsel Eşleştirme Alanı -->
+                <div class="lg:col-span-7">
+                    <div class="bg-navy-800/70 border border-navy-700 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="font-bold text-lg text-white flex items-center gap-2">
+                                <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i>
+                                <span>Simetrik Eşleştirme Tablosu</span>
+                            </h3>
+                            <span class="text-xs text-slate-400 font-mono">Baştan + Sondan</span>
+                        </div>
+
+                        <!-- Dinamik Çift Kartları -->
+                        <div id="gauss-pairs-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[360px] overflow-y-auto pr-1">
+                            <!-- JS ile doldurulacak -->
+                        </div>
+
+                        <div class="mt-6 p-4 rounded-xl bg-navy-900/90 border border-navy-700 text-xs sm:text-sm text-slate-300 flex items-start gap-3">
+                            <i class="fa-solid fa-lightbulb text-amber-400 text-base mt-0.5"></i>
+                            <p>
+                                <strong>Gördünüz mü?</strong> Tek tek toplamak yerine problemi <span class="text-amber-400 font-semibold">eşit parçalara</span> böldük. Artık formülü unutsanız bile mantığını bildiğiniz için 1'den 1000'e kadar olan sayıları bile 5 saniyede toplayabilirsiniz!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BÖLÜM 5: "BÖLÜM BÖLÜM İLERLE" 4 ADIMLI ÖĞRENME METODOLOJİSİ -->
+    <section id="metodoloji" class="py-20 bg-cream-50 bg-grid-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-amber-600 font-bold tracking-wider uppercase text-xs">Yol Haritanız</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-2">
+                    "Bölüm Bölüm İlerle" Metodolojisi
+                </h2>
+                <p class="text-slate-600 mt-4 text-base sm:text-lg">
+                    Yeni bir konu öğrenirken ya da zor bir soruyla karşılaştığınızda uygulamanız gereken 4 temel adım:
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Adım 1 -->
+                <div class="bg-white rounded-3xl p-7 border border-cream-200 shadow-sm relative">
+                    <div class="w-12 h-12 rounded-2xl bg-navy-900 text-amber-400 font-mono font-bold text-xl flex items-center justify-center mb-6 shadow-md">
+                        01
+                    </div>
+                    <h3 class="text-xl font-bold text-navy-900 mb-3">Sorunu Anla ve Tanımla</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Kalemi elinize almadan önce durun. Soru size hangi malzemeleri veriyor ve sizden tam olarak ne inşa etmenizi istiyor? Problemi kendi cümlelerinizle özetleyin.
+                    </p>
+                </div>
+
+                <!-- Adım 2 -->
+                <div class="bg-white rounded-3xl p-7 border border-cream-200 shadow-sm relative">
+                    <div class="w-12 h-12 rounded-2xl bg-navy-900 text-amber-400 font-mono font-bold text-xl flex items-center justify-center mb-6 shadow-md">
+                        02
+                    </div>
+                    <h3 class="text-xl font-bold text-navy-900 mb-3">Küçük Parçalara Böl</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Büyük sayıları küçültün, karmaşık şekilleri basit üçgenlere veya karelere ayırın. "Bu soruyu 100 kişi için değil de 3 kişi için çözseydim ne olurdu?" diye sorun.
+                    </p>
+                </div>
+
+                <!-- Adım 3 -->
+                <div class="bg-white rounded-3xl p-7 border border-cream-200 shadow-sm relative">
+                    <div class="w-12 h-12 rounded-2xl bg-navy-900 text-amber-400 font-mono font-bold text-xl flex items-center justify-center mb-6 shadow-md">
+                        03
+                    </div>
+                    <h3 class="text-xl font-bold text-navy-900 mb-3">Mantığını Kur ve Uygula</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Küçük parçalarda bulduğunuz örüntüyü (kuralı) genelleyin. Şimdi elinizde ezberlenmiş bir kural değil, bizzat sizin keşfettiğiniz bir araç var.
+                    </p>
+                </div>
+
+                <!-- Adım 4 -->
+                <div class="bg-white rounded-3xl p-7 border border-cream-200 shadow-sm relative">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-500 text-navy-950 font-mono font-bold text-xl flex items-center justify-center mb-6 shadow-md">
+                        04
+                    </div>
+                    <h3 class="text-xl font-bold text-navy-900 mb-3">Hata Yap ve Tekrar Dene</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Matematikte yanlış yapmak zayıflık değil, zihnin kas geliştirme sürecidir. Nerede takıldığınızı bulun, o parçayı onarın ve tekrar deneyin.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BÖLÜM 6: ÜCRETLİ ÇALIŞMA KİTAPÇIKLARI -->
+    <section id="kitapciklar" class="py-20 bg-cream-100 border-t border-cream-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/15 text-amber-700 font-bold text-xs uppercase tracking-wider mb-3">
+                    <i class="fa-solid fa-lock"></i>
+                    <span>Özel Kaynak Kütüphanesi</span>
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900">
+                    Konu Anlatımlı &amp; Çözümlü Çalışma Kitapçıkları
+                </h2>
+                <p class="text-slate-600 mt-4 text-base sm:text-lg">
+                    İlk sayfayı ücretsiz inceleyebilir, ödeme sonrası erişim kodunla kitapçığın tamamını açıp indirebilirsin.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- LGS -->
+                <div class="bg-white rounded-3xl border border-cream-200 shadow-lg overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="bg-navy-900 text-white p-6">
+                            <span class="px-3 py-1 rounded-full bg-amber-500 text-navy-950 font-mono text-xs font-extrabold">LGS • 5 SAYFA PDF</span>
+                            <h3 class="text-xl font-bold mt-3">Herkes İçin LGS Matematik Çalışma Kitapçığı</h3>
+                            <p class="text-xs text-slate-300 mt-2">Çarpanlar ve Katlar, Üslü-Kareköklü İfadeler, Cebir, Olasılık ve Geometri - Tüm Konular ve Çözümlü Sorular</p>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <div class="flex items-center justify-between border-b border-cream-200 pb-4">
+                                <span class="text-3xl font-extrabold text-navy-900">₺79</span>
+                                <span id="badge-lgs" class="px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold">Kilitli</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 space-y-3">
+                        <button onclick="openPdfModal('lgs')" class="w-full py-3 rounded-xl bg-cream-100 hover:bg-cream-200 text-navy-900 font-bold text-sm border border-cream-200 cursor-pointer">
+                            1. Sayfayı Ücretsiz Önizle
+                        </button>
+                        <button id="buy-btn-lgs" onclick="openPdfModal('lgs', true)" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-bold text-sm cursor-pointer">
+                            Satın Al / Erişim Kodu Gir
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TYT -->
+                <div class="bg-white rounded-3xl border-2 border-amber-500 shadow-xl overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="bg-navy-950 text-white p-6">
+                            <span class="px-3 py-1 rounded-full bg-amber-400 text-navy-950 font-mono text-xs font-extrabold">TYT • 6 SAYFA PDF</span>
+                            <h3 class="text-xl font-bold mt-3">TYT Matematik Tüm Müfredat Konu Anlatımlı &amp; Çözümlü Çalışma Kitapçığı</h3>
+                            <p class="text-xs text-slate-300 mt-2">Sayılar, Cebir, Problemler, Fonksiyonlar ve Sayma-Olasılık - Tüm Konular ve Çözümlü Sorular</p>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <div class="flex items-center justify-between border-b border-cream-200 pb-4">
+                                <span class="text-3xl font-extrabold text-navy-900">₺99</span>
+                                <span id="badge-tyt" class="px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold">Kilitli</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 space-y-3">
+                        <button onclick="openPdfModal('tyt')" class="w-full py-3 rounded-xl bg-cream-100 hover:bg-cream-200 text-navy-900 font-bold text-sm border border-cream-200 cursor-pointer">
+                            1. Sayfayı Ücretsiz Önizle
+                        </button>
+                        <button id="buy-btn-tyt" onclick="openPdfModal('tyt', true)" class="w-full py-3.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-amber-400 font-bold text-sm cursor-pointer">
+                            Satın Al / Erişim Kodu Gir
+                        </button>
+                    </div>
+                </div>
+
+                <!-- AYT -->
+                <div class="bg-white rounded-3xl border border-cream-200 shadow-lg overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="bg-navy-900 text-white p-6">
+                            <span class="px-3 py-1 rounded-full bg-amber-500 text-navy-950 font-mono text-xs font-extrabold">AYT • 5 SAYFA PDF</span>
+                            <h3 class="text-xl font-bold mt-3">Herkes İçin AYT Matematik Çalışma Kitapçığı</h3>
+                            <p class="text-xs text-slate-300 mt-2">Trigonometri, Logaritma, Diziler, Limit, Türev ve İntegral - Tüm Kurallar ve Çözümlü Sorular</p>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <div class="flex items-center justify-between border-b border-cream-200 pb-4">
+                                <span class="text-3xl font-extrabold text-navy-900">₺119</span>
+                                <span id="badge-ayt" class="px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold">Kilitli</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 space-y-3">
+                        <button onclick="openPdfModal('ayt')" class="w-full py-3 rounded-xl bg-cream-100 hover:bg-cream-200 text-navy-900 font-bold text-sm border border-cream-200 cursor-pointer">
+                            1. Sayfayı Ücretsiz Önizle
+                        </button>
+                        <button id="buy-btn-ayt" onclick="openPdfModal('ayt', true)" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-bold text-sm cursor-pointer">
+                            Satın Al / Erişim Kodu Gir
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REKLAM ALANI #2 -->
+            <div class="mt-14">
+                <div id="ad-slot-bottom" data-ad-slot="bottom-banner" class="w-full min-h-[110px] rounded-2xl border-2 border-dashed border-navy-700/30 bg-white flex flex-col sm:flex-row items-center justify-between px-6 py-4 gap-4 text-center sm:text-left">
+                    <div class="flex items-center gap-3.5">
+                        <span class="px-2.5 py-1 rounded-md bg-amber-500 text-navy-950 font-mono text-[11px] font-extrabold uppercase tracking-wider">REKLAM ALANI #2</span>
+                        <div>
+                            <p class="text-xs sm:text-sm font-bold text-navy-900">Sayfa Altı / İçerik İçi Reklam Alanı (Tıklama &amp; Gösterim Geliri)</p>
+                            <p class="text-[11px] text-slate-500">Google AdSense, Adsterra veya PropellerAds reklam birimi kodunu buraya yapıştırabilirsin.</p>
+                        </div>
+                    </div>
+                    <span class="text-[11px] font-mono text-slate-400 bg-cream-100 px-3 py-1 rounded-lg border border-cream-200 shrink-0">data-ad-slot="bottom-banner"</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PDF ÖNİZLEME & KİLİT MODALI -->
+    <div id="pdf-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/85 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-cream-200 flex flex-col max-h-[90vh]">
+            <div class="bg-navy-900 text-white px-6 py-5 flex items-center justify-between gap-4 shrink-0">
+                <div>
+                    <span id="pdf-modal-tag" class="text-xs font-mono text-amber-400 uppercase tracking-widest">LGS MATEMATİK</span>
+                    <h3 id="pdf-modal-title" class="text-lg sm:text-2xl font-bold mt-0.5">Kitapçık</h3>
+                </div>
+                <button onclick="closePdfModal()" class="w-10 h-10 rounded-full bg-navy-800 hover:bg-amber-500 hover:text-navy-950 text-white flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-6 sm:p-8 overflow-y-auto space-y-6 flex-1">
+                <div class="bg-cream-50 border border-cream-200 rounded-2xl p-5">
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-md">Ücretsiz Önizleme (Sayfa 1)</span>
+                    <div id="pdf-preview-content" class="text-sm text-slate-800 mt-3 leading-relaxed"></div>
+                </div>
+
+                <div id="pdf-locked-box" class="bg-navy-900 text-white rounded-2xl p-6 border border-amber-500/40">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                        <p class="text-xs sm:text-sm text-slate-300">
+                            Kalan sayfalar ve çözümlü cevap anahtarı kilitli. Test erişim kodu: <strong class="text-amber-300">KOKTEN2026</strong>
+                        </p>
+                        <a id="pdf-payment-link" href="#odeme-bilgi" onclick="showPaymentInfo(event)" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-bold text-xs shrink-0 cursor-pointer">
+                            <i class="fa-solid fa-credit-card"></i>
+                            <span id="pdf-modal-price">Güvenli Ödeme Yap</span>
+                        </a>
+                    </div>
+                    <div id="payment-info-banner" class="hidden mb-4 p-3.5 rounded-xl bg-navy-800 border border-amber-500/40 text-xs text-slate-200">
+                        Canlı yayında bu butona Shopier, PayTR veya İyzico ürün ödeme linkini bağlayabilirsin. Ödeme sonrası verilen kodu aşağıya girerek kilidi açabilirsin (Test kodu: <strong>KOKTEN2026</strong>).
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input type="text" id="access-code-input" placeholder="Erişim Kodu (Örn: KOKTEN2026)" class="flex-1 px-4 py-3 rounded-xl bg-navy-950 border border-navy-700 text-white font-mono text-sm">
+                        <button onclick="verifyPdfAccess()" class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-bold text-sm cursor-pointer">
+                            Kilidi Aç
+                        </button>
+                    </div>
+                    <p id="access-code-feedback" class="text-xs mt-2 hidden"></p>
+                </div>
+
+                <div id="pdf-unlocked-box" class="hidden bg-emerald-50 border-2 border-emerald-500 rounded-2xl p-6 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-emerald-200 pb-4">
+                        <div class="text-emerald-900 font-bold text-base">Erişim Açıldı!</div>
+                        <a id="pdf-download-link" href="#" download class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm">
+                            PDF İndir
+                        </a>
+                    </div>
+                    <div id="pdf-full-content" class="text-sm text-slate-800 leading-relaxed"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ALT BİLGİ (FOOTER) VE MARKA İSİM ÖNERİLERİ KUTUSU -->
+    <footer class="bg-navy-950 text-slate-300 border-t border-navy-800 pt-16 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-navy-800">
+                <!-- Sol Marka Bilgisi -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500 flex items-center justify-center text-navy-950 font-serif font-bold text-xl">
+                            &radic;x
+                        </div>
+                        <span class="font-bold text-xl text-white">Kökten Çözüm</span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed max-w-md">
+                        Matematiği korkulan bir ezber dersi olmaktan çıkarıp, herkesin adım adım kavrayabileceği keyifli bir keşif yolculuğuna dönüştürmek için tasarlandı.
+                    </p>
+                    <p class="text-xs text-amber-400/90 font-serif italic">
+                        "Matematikte bir şeyleri anlamazsınız, onlara alışırsınız." — John von Neumann (Biz ise önce anlamayı seçiyoruz!)
+                    </p>
+                </div>
+
+                <!-- Sağ: Web Sitesi İçin Alternatif Türkçe İsim Önerileri Kutusu -->
+                <div class="lg:col-span-7 bg-navy-900/90 border border-navy-800 rounded-2xl p-6">
+                    <div class="flex items-center gap-2 text-amber-400 font-bold text-sm mb-3">
+                        <i class="fa-solid fa-sparkles"></i>
+                        <span>Projeniz İçin Alternatif Türkçe Marka & İsim Önerileri</span>
+                    </div>
+                    <p class="text-xs text-slate-400 mb-4">
+                        Sitenizi yayına alırken şu an kullandığımız <strong>"Kökten Çözüm"</strong> ismine ek olarak aşağıdaki çekici Türkçe isimlerden birini de tercih edebilirsiniz:
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div class="p-3 rounded-xl bg-navy-950 border border-navy-800">
+                            <span class="font-bold text-white block">1. Adım Adım Matematik</span>
+                            <span class="text-slate-400">Bölüm bölüm ilerleme felsefesini doğrudan yansıtır.</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-navy-950 border border-navy-800">
+                            <span class="font-bold text-white block">2. Ezbersiz Mat</span>
+                            <span class="text-slate-400">Genç ve dinamik kitleler için modern, akılda kalıcı isim.</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-navy-950 border border-navy-800">
+                            <span class="font-bold text-white block">3. Kavra ve Çöz</span>
+                            <span class="text-slate-400">Eylem odaklı, net ve güven veren bir öğrenme mottosu.</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-navy-950 border border-navy-800">
+                            <span class="font-bold text-white block">4. Matematiğin Özü</span>
+                            <span class="text-slate-400">Formüllerin arkasındaki hikayeyi ve mantığı vurgular.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 Kökten Çözüm Eğitim Platformu. Tüm hakları saklıdır.</p>
+                <p>Ezberlemeden, sorgulayarak ve bölerek öğrenenler için.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BİLİM İNSANI DETAY MODALI -->
+    <div id="scientist-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/80 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-cream-200 transform transition-all">
+            <div class="bg-navy-900 text-white p-6 sm:p-8 flex items-start justify-between gap-4">
+                <div>
+                    <span id="modal-years" class="text-xs font-mono text-amber-400 uppercase tracking-widest">1777 - 1855</span>
+                    <h3 id="modal-name" class="text-2xl sm:text-3xl font-bold mt-1">Carl Friedrich Gauss</h3>
+                    <p id="modal-subtitle" class="text-sm text-slate-300 mt-1">Sayıların Prensi</p>
+                </div>
+                <button onclick="closeScientistModal()" class="w-10 h-10 rounded-full bg-navy-800 hover:bg-amber-500 hover:text-navy-950 text-white flex items-center justify-center transition-colors cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-6 max-h-[75vh] overflow-y-auto">
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-amber-600 mb-2">Matematiği Nasıl Öğrendi ve Yaklaştı?</h4>
+                    <p id="modal-story" class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                        Hikaye metni...
+                    </p>
+                </div>
+
+                <div class="bg-cream-100 border border-cream-200 rounded-2xl p-5">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-navy-900">İlgili Formül / Kavram</span>
+                        <span id="modal-formula" class="font-mono text-sm font-bold bg-navy-900 text-amber-400 px-3 py-1 rounded-lg">n(n+1)/2</span>
+                    </div>
+                    <p id="modal-logic" class="text-sm text-slate-700 leading-relaxed mt-2">
+                        Formülün mantıksal açıklaması...
+                    </p>
+                </div>
+
+                <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl">
+                    <p id="modal-quote" class="font-serif italic text-navy-900 text-sm sm:text-base">
+                        "Söz..."
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-cream-50 px-6 py-4 border-t border-cream-200 flex justify-end">
+                <button onclick="closeScientistModal()" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm transition-colors cursor-pointer">
+                    Anladım, Kapat
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MARKA FİKİRLERİ HIZLI BİLGİ MODALI -->
+    <div id="brand-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/80 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-cream-200">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-amber-500 text-navy-950 flex items-center justify-center font-bold">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy-900">Web Sitesi İsim Önerileri</h3>
+                </div>
+                <button onclick="toggleBrandModal()" class="w-8 h-8 rounded-full bg-cream-100 hover:bg-cream-200 text-navy-900 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+                Türk hedef kitlesine hitap eden, ezber karşıtı ve adım adım öğrenmeyi vurgulayan en güçlü isim alternatifleri:
+            </p>
+            <ul class="space-y-2.5 text-sm mb-6">
+                <li class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-navy-900">
+                    <strong>Kökten Çözüm</strong> <span class="text-xs text-amber-700 font-semibold">(Şu an aktif)</span> — Problemi kökünden kavrama vurgusu.
+                </li>
+                <li class="p-3 rounded-xl bg-cream-50 border border-cream-200 text-navy-900">
+                    <strong>Adım Adım Matematik</strong> — Bölüm bölüm ilerleme metodunu doğrudan anlatır.
+                </li>
+                <li class="p-3 rounded-xl bg-cream-50 border border-cream-200 text-navy-900">
+                    <strong>Ezbersiz Matematik</strong> — Kullanıcının en büyük önyargısını ilk saniyede yıkar.
+                </li>
+                <li class="p-3 rounded-xl bg-cream-50 border border-cream-200 text-navy-900">
+                    <strong>Parçala ve Çöz</strong> — Eylem odaklı, akılda kalıcı bir marka ismi.
+                </li>
+            </ul>
+            <button onclick="toggleBrandModal()" class="w-full py-3 rounded-xl bg-navy-900 text-white font-bold text-sm hover:bg-navy-800 transition-colors cursor-pointer">
+                Harika, Devam Edelim
+            </button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT ETKİLEŞİM MANTIĞI -->
+    <script>
+        // 1. İNTERAKTİF PROBLEM PARÇALAMA SİMÜLATÖRÜ VERİLERİ
+        const problemsData = [
+            {
+                title: "Bir toplantıda 20 kişi var. Herkes birbiriyle tam olarak bir kez tokalaşırsa, toplam kaç tokalaşma gerçekleşir?",
+                steps: [
+                    {
+                        label: "PARÇA 1: Sorunu Küçült (20 kişi yerine 3 kişi düşün)",
+                        desc: "20 kişiyi aynı anda hayal etmek zor. Önce odada sadece 3 kişi (Ali, Ayşe, Can) olduğunu düşünelim. Ali 2 kişiyle, Ayşe kalan 1 kişiyle tokalaşır: 2 + 1 = 3 tokalaşma."
+                    },
+                    {
+                        label: "PARÇA 2: Örüntüyü Gör (4 kişi olsaydı?)",
+                        desc: "4 kişi olsaydı; 1. kişi diğer 3 kişiyle, 2. kişi kalan 2 kişiyle, 3. kişi son 1 kişiyle tokalaşırdı: 3 + 2 + 1 = 6 tokalaşma."
+                    },
+                    {
+                        label: "PARÇA 3: Kuralı 20 Kişiye Uygula",
+                        desc: "Demek ki 20 kişiden ilki 19 kişiyle, ikincisi 18 kişiyle... sonuncusu 1 kişiyle tokalaşacak. Yani soru aslında '1'den 19'a kadar sayıların toplamı kaçtır?' sorusuna dönüştü!"
+                    },
+                    {
+                        label: "PARÇA 4: Gauss Eşleştirmesi ile Sonuç",
+                        desc: "1'den 19'a kadar sayıları baştan ve sondan eşleştirirsek: 19 × 20 / 2 = 190 tokalaşma. Hiçbir kombinasyon formülü ezberlemeden çözdük!"
+                    }
+                ]
+            },
+            {
+                title: "Bir göldeki nilüfer yaprağı her gün büyüyerek kapladığı alanı 2 katına çıkarıyor. Gölün tamamını 30 günde kaplıyorsa, gölün yarısını kaçıncı günde kaplamıştır?",
+                steps: [
+                    {
+                        label: "PARÇA 1: Ezberci Tuzaktan Kaçın",
+                        desc: "İlk bakışta beyin '30'un yarısı 15'tir' demek ister. Ama soru doğrusal bir artıştan değil, her gün '2 katına çıkmaktan' bahsediyor."
+                    },
+                    {
+                        label: "PARÇA 2: Sondan Başa Doğru Parçala",
+                        desc: "30. günde gölün TAMAMI (%100) dolmuş durumda. Her gün 2 katına çıkıyorsa, bir gün önce alan yarısı kadardı."
+                    },
+                    {
+                        label: "PARÇA 3: Tek Adım Geri Git",
+                        desc: "30. günden sadece 1 gün geriye, yani 29. güne gittiğimizde gölün tam yarısı (%50) kaplanmış olmalıdır!"
+                    },
+                    {
+                        label: "PARÇA 4: Kavrayış Sonucu",
+                        desc: "Cevap 29. gündür. Problemi baştan sona değil, sondan başa doğru tek bir adıma bölerek saniyeler içinde çözdük."
+                    }
+                ]
+            },
+            {
+                title: "Standart bir 8x8'lik satranç tahtasında, sadece en küçük 1x1'lik kareler değil, tüm boyutlardaki kareler sayıldığında toplam kaç kare vardır?",
+                steps: [
+                    {
+                        label: "PARÇA 1: En Basit Tahtadan Başla (2x2'lik bir kare düşün)",
+                        desc: "8x8'lik tahtada 64 küçük kare olduğunu biliyoruz ama iç içe büyük kareler de var. Önce 2x2'lik minik bir ızgara çizelim: 4 tane (1x1) küçük kare ve 1 tane (2x2) büyük kare = 5 kare."
+                    },
+                    {
+                        label: "PARÇA 2: 3x3'lük Bir Tahtada Deseni Yakala",
+                        desc: "3x3'lük tahtada: 9 tane (1x1), 4 tane (2x2) ve 1 tane (3x3) kare vardır. Dikkat edin: 3² + 2² + 1² = 9 + 4 + 1 = 14 kare!"
+                    },
+                    {
+                        label: "PARÇA 3: Kuralı 8x8'e Genelle",
+                        desc: "Müthiş bir örüntü keşfettik! Her boyuttaki kare sayısı, 1'den kenar uzunluğuna kadar olan sayıların karelerinin toplamına eşit."
+                    },
+                    {
+                        label: "PARÇA 4: Adım Adım Topla ve Bitir",
+                        desc: "8² + 7² + 6² + 5² + 4² + 3² + 2² + 1² = 64 + 49 + 36 + 25 + 16 + 9 + 4 + 1 = 204 kare. Karmaşık bir sayma problemi, basit bir desene dönüştü!"
+                    }
+                ]
+            }
+        ];
+
+        let currentProblemIdx = 0;
+        let revealedStepsCount = 1;
+
+        function selectProblem(index) {
+            currentProblemIdx = index;
+            revealedStepsCount = 1;
+
+            // Sekme stillerini güncelle
+            [0, 1, 2].forEach(i => {
+                const tab = document.getElementById(`tab-${i}`);
+                if (i === index) {
+                    tab.className = "px-5 py-2.5 rounded-xl font-bold text-sm transition-all bg-navy-900 text-white shadow-md cursor-pointer";
+                } else {
+                    tab.className = "px-5 py-2.5 rounded-xl font-bold text-sm transition-all bg-white text-navy-900 hover:bg-cream-200 border border-cream-200 cursor-pointer";
+                }
+            });
+
+            renderSimulator();
+        }
+
+        function revealNextStep() {
+            const totalSteps = problemsData[currentProblemIdx].steps.length;
+            if (revealedStepsCount < totalSteps) {
+                revealedStepsCount++;
+                renderSimulator();
+            }
+        }
+
+        function resetSimulator() {
+            revealedStepsCount = 1;
+            renderSimulator();
+        }
+
+        function renderSimulator() {
+            const problem = problemsData[currentProblemIdx];
+            const totalSteps = problem.steps.length;
+
+            document.getElementById('problem-title').textContent = problem.title;
+            document.getElementById('step-counter').textContent = `Adım ${revealedStepsCount} / ${totalSteps}`;
+            document.getElementById('simulator-progress').style.width = `${(revealedStepsCount / totalSteps) * 100}%`;
+
+            const container = document.getElementById('steps-container');
+            container.innerHTML = '';
+
+            for (let i = 0; i < revealedStepsCount; i++) {
+                const step = problem.steps[i];
+                const isLastStep = (i === totalSteps - 1);
+                const card = document.createElement('div');
+                card.className = isLastStep
+                    ? "p-5 rounded-2xl bg-emerald-50 border border-emerald-300 transition-all"
+                    : "p-5 rounded-2xl bg-cream-50 border border-cream-200 transition-all";
+
+                card.innerHTML = `
+                    <div class="flex items-center gap-2 mb-1.5">
+                        <span class="w-6 h-6 rounded-full ${isLastStep ? 'bg-emerald-600 text-white' : 'bg-navy-900 text-amber-400'} font-mono text-xs font-bold flex items-center justify-center">
+                            ${i + 1}
+                        </span>
+                        <h4 class="font-bold text-sm sm:text-base ${isLastStep ? 'text-emerald-900' : 'text-navy-900'}">${step.label}</h4>
+                    </div>
+                    <p class="text-sm text-slate-700 leading-relaxed pl-8">${step.desc}</p>
+                `;
+                container.appendChild(card);
+            }
+
+            const nextBtn = document.getElementById('next-step-btn');
+            if (revealedStepsCount >= totalSteps) {
+                nextBtn.disabled = true;
+                nextBtn.className = "px-6 py-3 rounded-xl bg-emerald-600 text-white font-bold text-sm flex items-center gap-2 opacity-90 cursor-default";
+                nextBtn.innerHTML = `<i class="fa-solid fa-check-circle"></i><span>Problem Parçalanarak Çözüldü!</span>`;
+            } else {
+                nextBtn.disabled = false;
+                nextBtn.className = "px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-bold text-sm transition-all shadow-md flex items-center gap-2 cursor-pointer";
+                nextBtn.innerHTML = `<span>Sonraki Parçayı Aç</span><i class="fa-solid fa-chevron-right"></i>`;
+            }
+        }
+
+        // 2. BİLİM İNSANLARI DETAY MODAL VERİLERİ
+        const scientistsData = {
+            gauss: {
+                years: "1777 - 1855",
+                name: "Carl Friedrich Gauss",
+                subtitle: "Sayıların Prensi ve Örüntü Avcısı",
+                story: "İlkokul öğretmeni sınıfı oyalamak için '1'den 100'e kadar tüm sayıları toplayın' dediğinde, diğer öğrenciler tek tek alt alta yazıp toplamaya başladı. Küçük Gauss ise kalemini bile oynatmadan sayıların yapısına baktı: En baştaki 1 ile en sondaki 100'ün toplamı 101 ediyordu. 2 ile 99'un toplamı da 101'di! Elinde birbirinin aynısı 50 tane çift olduğunu fark etti ve 50 × 101 = 5050 sonucunu saniyeler içinde buldu.",
+                formula: "n · (n + 1) / 2",
+                logic: "Bu formül ezberlenecek bir sihir değildir: (n + 1) baştaki ve sondaki sayının toplamını, (n / 2) ise elinizde kaç tane simetrik çift olduğunu gösterir.",
+                quote: "“Bana bu kadar şeyi nasıl bildiğimi soruyorlar; tek yaptığım şey problemlerin üzerinde sabırla düşünmekti.”"
+            },
+            arf: {
+                years: "1910 - 1997",
+                name: "Ord. Prof. Dr. Cahit Arf",
+                subtitle: "Matematiği Hissetmek ve Sabırla İnşa Etmek",
+                story: "Cahit Arf, gençlik yıllarından itibaren kendisine hazır verilen teoremleri kabul etmeyi reddetti. Öğrencilerine her zaman şunu öğütledi: 'Bir teoremi kitaptan okuyup ezberlerseniz o sizin bilginiz olmaz. Kitabı kapatın ve o teoremi sıfırdan kendiniz bulmaya çalışın.' Cebirsel geometri ve kuadratik formlar üzerine yaptığı çalışmalarla dünya matematik literatürüne 'Arf Değişmezi' ve 'Arf Halkaları' kavramlarını kazandırdı.",
+                formula: "Arf(q) ∈ ℤ / 2ℤ",
+                logic: "Karmaşık geometrik yüzeylerin ve düğümlerin şekli değişse bile özünde değişmeyen (sabit kalan) temel yapı taşlarını bulmaya odaklanan derin bir kavrayış yaklaşımıdır.",
+                quote: "“Matematik esas olarak sabır olayıdır. Belleyerek değil, keşfederek anlamak gerekir.”"
+            },
+            harezmi: {
+                years: "780 - 850",
+                name: "Muhammed bin Musa el-Harezmi",
+                subtitle: "Cebirin ve Algoritmik Düşüncenin Kurucusu",
+                story: "Harezmi, karmaşık ticari hesapları ve miras problemlerini çözmek için 'El-Kitab'ül-Muhtasar fi Hisab'il-Cebri ve'l-Mukabele' adlı eserini yazdı. Buradaki 'El-Cebr' (tamamlama/onarım) ve 'El-Mukabele' (dengeleme) kelimeleri, bir denklemin iki yanını bir terazi kefesi gibi düşünerek bilinmeyeni adım adım yalnız bırakma yöntemini anlatır. Bugün bilgisayar bilimlerinin temeli olan 'Algoritma' kelimesi de onun adının Latince okunuşundan gelir.",
+                formula: "ax² + bx = c",
+                logic: "Harezmi bu denklemleri sembollerle ezberletmek yerine, kenar uzunlukları x olan gerçek kareler ve dikdörtgenler çizerek geometrik olarak 'kareye tamamlama' yöntemiyle görselleştirmiştir.",
+                quote: "“Karmaşık bir işi, herkesin uygulayabileceği basit ve sıralı adımlara böldüğünüzde çözülemeyecek sorun yoktur.”"
+            },
+            mirzakhani: {
+                years: "1977 - 2017",
+                name: "Maryam Mirzakhani",
+                subtitle: "Görselleştirme ve Sabrın Zaferi",
+                story: "Matematik dünyasının Nobel'i sayılan Fields Madalyası'nı kazanan ilk kadın matematikçi olan Maryam Mirzakhani, kendisini hiçbir zaman 'hızlı işlem yapan' biri olarak tanımlamadı. Aksine, yavaş ama derin düşünmeyi severdi. Çalışma odasının zeminine serdiği devasa kâğıtlara saatlerce çizimler yaparak, hiperbolik yüzeyler üzerindeki karmaşık yolları küçük geometrik parçalara ayırıp gözünde canlandırırdı.",
+                formula: "Moduli Uzayları & Jeodezikler",
+                logic: "Eğri bir yüzey üzerindeki en kısa yolları (jeodezikleri) tek seferde hesaplamak imkânsızdır; Mirzakhani bu yüzeyleri 'pantolon' adı verilen basit temel parçalara bölerek çözdü.",
+                quote: "“Matematiğin güzelliği, yalnızca sabırlı takipçilerine kendini gösterir.”"
+            }
+        };
+
+        function openScientistModal(key) {
+            const data = scientistsData[key];
+            if (!data) return;
+
+            document.getElementById('modal-years').textContent = data.years;
+            document.getElementById('modal-name').textContent = data.name;
+            document.getElementById('modal-subtitle').textContent = data.subtitle;
+            document.getElementById('modal-story').textContent = data.story;
+            document.getElementById('modal-formula').textContent = data.formula;
+            document.getElementById('modal-logic').textContent = data.logic;
+            document.getElementById('modal-quote').textContent = data.quote;
+
+            const modal = document.getElementById('scientist-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeScientistModal() {
+            const modal = document.getElementById('scientist-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function toggleBrandModal() {
+            const modal = document.getElementById('brand-modal');
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        // 3. GAUSS ATÖLYESİ İNTERAKTİF GÖRSELLEŞTİRME
+        function updateGaussVisual(val) {
+            const n = parseInt(val, 10);
+            const pairSum = n + 1;
+            const pairCount = n / 2;
+            const total = pairCount * pairSum;
+
+            document.getElementById('gauss-n-display').textContent = n;
+            document.getElementById('gauss-pair-sum').textContent = `1 + ${n} = ${pairSum}`;
+            document.getElementById('gauss-pair-count').textContent = `${pairCount} çift`;
+            document.getElementById('gauss-total-result').textContent = `${pairCount} × ${pairSum} = ${total}`;
+
+            const grid = document.getElementById('gauss-pairs-grid');
+            grid.innerHTML = '';
+
+            for (let i = 1; i <= pairCount; i++) {
+                const leftNum = i;
+                const rightNum = n - i + 1;
+                const pairCard = document.createElement('div');
+                pairCard.className = "flex items-center justify-between px-4 py-3 rounded-xl bg-navy-900 border border-navy-700 hover:border-amber-500/50 transition-colors font-mono text-sm";
+                pairCard.innerHTML = `
+                    <span class="text-xs text-slate-400">Çift #${i}</span>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded bg-navy-800 text-white font-bold">${leftNum}</span>
+                        <span class="text-slate-400">+</span>
+                        <span class="px-2 py-0.5 rounded bg-navy-800 text-white font-bold">${rightNum}</span>
+                    </div>
+                    <span class="text-amber-400 font-bold">= ${pairSum}</span>
+                `;
+                grid.appendChild(pairCard);
+            }
+        }
+
+        // 4. ÜCRETLİ PDF ÇALIŞMA KİTAPÇIKLARI VERİLERİ VE ERİŞİM KONTROLÜ
+        const pdfBookletsData = {
+            lgs: {
+                tag: "LGS • 8. SINIF",
+                title: "Herkes İçin LGS Matematik Çalışma Kitapçığı",
+                priceLabel: "Satın Al (₺79)",
+                fileName: "Herkes İçin LGS Matematik Çalışma Kitapçığı.pdf",
+                validCodes: ["KOKTEN2026", "KOKTEN-LGS"],
+                previewHtml: "1. Ünite Önizleme: Çarpanlar ve Katlar, asal çarpanlar, EBOB ve EKOK mantığı ile örnek konu anlatımı. Kalan 4 sayfa ve çözümlü cevap anahtarı kilitlidir.",
+                fullHtml: "Tüm üniteler (1-6. Üniteler: Çarpanlar-Katlar, Üslü, Kareköklü, Veri Analizi-Olasılık, Cebir-Geometri) ve tüm soruların çözümlü cevap anahtarı erişime açıldı."
+            },
+            tyt: {
+                tag: "TYT • YKS 1. OTURUM",
+                title: "TYT Matematik Tüm Müfredat Konu Anlatımlı & Çözümlü Çalışma Kitapçığı",
+                priceLabel: "Satın Al (₺99)",
+                fileName: "TYT Matematik Tüm Müfredat Konu Anlatımlı & Çözümlü Çalışma Kitapçığı.pdf",
+                validCodes: ["KOKTEN2026", "KOKTEN-TYT"],
+                previewHtml: "1. Ünite Önizleme: Temel Kavramlar, sayı kümeleri, tek-çift sayılar, faktöriyel ve basamak çözümleme. Kalan 5 sayfa ve çözümlü cevap anahtarı kilitlidir.",
+                fullHtml: "Tüm üniteler (1-7. Üniteler: Temel Kavramlar, Bölünebilme-EBOB-EKOK, Denklemler, Üslü-Köklü-Çarpanlara Ayırma, TYT Problemleri, Fonksiyon-Polinom-PKO) ve tüm çözümler erişime açıldı."
+            },
+            ayt: {
+                tag: "AYT • YKS 2. OTURUM",
+                title: "Herkes İçin AYT Matematik Çalışma Kitapçığı",
+                priceLabel: "Satın Al (₺119)",
+                fileName: "Herkes İçin AYT Matematik Çalışma Kitapçığı.pdf",
+                validCodes: ["KOKTEN2026", "KOKTEN-AYT"],
+                previewHtml: "1. Ünite Önizleme: Birim çember, trigonometrik özdeşlikler, toplam-fark ve yarım açı formülleri. Kalan 4 sayfa ve çözümlü cevap anahtarı kilitlidir.",
+                fullHtml: "Tüm üniteler (1-6. Üniteler: Trigonometri, Logaritma, Diziler, Limit-Süreklilik, Türev, İntegral) ve tüm soruların çözümlü cevap anahtarı erişime açıldı."
+            }
+        };
+
+        let activePdfKey = 'lgs';
+        const unlockedPdfs = JSON.parse(localStorage.getItem('kokten_unlocked_pdfs') || '{}');
+
+        function syncUnlockedBadges() {
+            ['lgs', 'tyt', 'ayt'].forEach(key => {
+                if (unlockedPdfs[key]) {
+                    const badge = document.getElementById(`badge-${key}`);
+                    const btn = document.getElementById(`buy-btn-${key}`);
+                    if (badge) {
+                        badge.className = "px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold";
+                        badge.textContent = "Açık";
+                    }
+                    if (btn) {
+                        btn.className = "w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm cursor-pointer";
+                        btn.textContent = "Kitapçığı Aç ve İndir";
+                    }
+                }
+            });
+        }
+
+        function openPdfModal(key, focusCode = false) {
+            activePdfKey = key;
+            const item = pdfBookletsData[key];
+            document.getElementById('pdf-modal-tag').textContent = item.tag;
+            document.getElementById('pdf-modal-title').textContent = item.title;
+            document.getElementById('pdf-modal-price').textContent = item.priceLabel;
+            document.getElementById('pdf-preview-content').textContent = item.previewHtml;
+            document.getElementById('pdf-full-content').textContent = item.fullHtml;
+
+            const dlLink = document.getElementById('pdf-download-link');
+            dlLink.href = encodeURI(item.fileName);
+            dlLink.setAttribute('download', item.fileName);
+
+            document.getElementById('payment-info-banner').classList.add('hidden');
+            document.getElementById('access-code-feedback').classList.add('hidden');
+            document.getElementById('access-code-input').value = '';
+
+            if (unlockedPdfs[key]) {
+                document.getElementById('pdf-locked-box').classList.add('hidden');
+                document.getElementById('pdf-unlocked-box').classList.remove('hidden');
+            } else {
+                document.getElementById('pdf-locked-box').classList.remove('hidden');
+                document.getElementById('pdf-unlocked-box').classList.add('hidden');
+            }
+
+            const modal = document.getElementById('pdf-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            if (focusCode && !unlockedPdfs[key]) {
+                setTimeout(() => document.getElementById('access-code-input').focus(), 100);
+            }
+        }
+
+        function closePdfModal() {
+            const modal = document.getElementById('pdf-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function showPaymentInfo(e) {
+            e.preventDefault();
+            document.getElementById('payment-info-banner').classList.remove('hidden');
+        }
+
+        function verifyPdfAccess() {
+            const item = pdfBookletsData[activePdfKey];
+            const input = document.getElementById('access-code-input').value.trim().toUpperCase();
+            const feedback = document.getElementById('access-code-feedback');
+            if (item && item.validCodes.includes(input)) {
+                unlockedPdfs[activePdfKey] = true;
+                localStorage.setItem('kokten_unlocked_pdfs', JSON.stringify(unlockedPdfs));
+                syncUnlockedBadges();
+                document.getElementById('pdf-locked-box').classList.add('hidden');
+                document.getElementById('pdf-unlocked-box').classList.remove('hidden');
+            } else {
+                feedback.textContent = "Geçersiz erişim kodu. Test için: KOKTEN2026";
+                feedback.className = "text-xs mt-2 text-rose-400 font-semibold block";
+            }
+        }
+
+        // Modal dışına tıklayınca kapatma
+        window.addEventListener('click', function(e) {
+            const sciModal = document.getElementById('scientist-modal');
+            const brModal = document.getElementById('brand-modal');
+            const pdfModal = document.getElementById('pdf-modal');
+            if (e.target === sciModal) closeScientistModal();
+            if (e.target === brModal) toggleBrandModal();
+            if (e.target === pdfModal) closePdfModal();
+        });
+
+        // Sayfa yüklendiğinde simülatörü ve Gauss atölyesini başlat
+        window.onload = function() {
+            renderSimulator();
+            updateGaussVisual(10);
+            syncUnlockedBadges();
+        };
+    </script>
+</body>
+</html>
